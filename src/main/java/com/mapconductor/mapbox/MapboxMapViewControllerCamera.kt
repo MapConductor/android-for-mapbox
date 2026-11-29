@@ -3,7 +3,6 @@ package com.mapconductor.mapbox
 import com.mapbox.maps.CameraBoundsOptions
 import com.mapbox.maps.plugin.animation.MapAnimationOptions
 import com.mapbox.maps.plugin.animation.flyTo
-import android.view.View
 import com.mapconductor.core.features.GeoRectBounds
 import com.mapconductor.core.map.CameraPaddingEmulation
 import com.mapconductor.core.map.CameraRestriction
@@ -12,6 +11,7 @@ import com.mapconductor.core.map.MapPaddings
 import com.mapconductor.core.map.buildVisibleRegion
 import com.mapconductor.mapbox.zoom.ZoomAltitudeConverter
 import android.animation.Animator
+import android.view.View
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 

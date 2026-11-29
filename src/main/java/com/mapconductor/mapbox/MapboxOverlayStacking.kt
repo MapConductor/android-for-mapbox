@@ -1,6 +1,5 @@
 package com.mapconductor.mapbox
 
-import android.util.Log
 import com.mapbox.maps.MapboxMap
 import com.mapbox.maps.Style
 import com.mapbox.maps.extension.style.layers.Layer
@@ -10,6 +9,7 @@ import com.mapconductor.core.controller.OverlayKind
 import com.mapconductor.core.controller.OverlayLayerStack
 import com.mapconductor.core.controller.OverlayStacking
 import java.util.WeakHashMap
+import android.util.Log
 
 /**
  * オーバーレイの層をスタイルのどこへ入れるか（[OverlayStacking] の帯の順）。
@@ -29,7 +29,10 @@ import java.util.WeakHashMap
 internal object MapboxOverlayStacking {
     private val stacks = WeakHashMap<MapboxMap, OverlayLayerStack>()
 
-    fun stackOf(map: MapboxMap): OverlayLayerStack = synchronized(stacks) { stacks.getOrPut(map) { OverlayLayerStack() } }
+    fun stackOf(map: MapboxMap): OverlayLayerStack =
+        synchronized(stacks) {
+            stacks.getOrPut(map) { OverlayLayerStack() }
+        }
 
     fun key(
         kind: OverlayKind,
