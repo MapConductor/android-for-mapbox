@@ -162,7 +162,6 @@ fun MapboxMapView(
                 mapController.setMapClickListener(onMapClick)
                 mapController.setMapLongClickListener(onMapLongClick)
                 mapController.setMapDesignTypeChangeListener(state::onMapDesignTypeChange)
-                cameraRestriction?.let { mapController.setCameraRestriction(it) }
                 state.setController(mapController)
                 // Mapbox draws vector styles natively: a layer with a style to
                 // show hands it over instead of rasterising it. On the state,
@@ -219,6 +218,7 @@ fun MapboxMapView(
         // For now, assuming content relates to overlay definitions.
         style = style,
         onStyleDiagnostics = onStyleDiagnostics,
+        cameraRestriction = cameraRestriction,
         content = content, // This might need adjustment based on how overlays are handled
         customDisposableEffect = { _, holderRef ->
 
