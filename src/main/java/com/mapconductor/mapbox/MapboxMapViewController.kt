@@ -1,11 +1,5 @@
 package com.mapconductor.mapbox
 
-import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
-import com.mapconductor.core.circle.CircleTiler
-import com.mapconductor.core.circle.circleTileRasterLayerState
-import com.mapconductor.core.polygon.POLYGON_TILE_LAYER_ID
-import com.mapconductor.core.polygon.PolygonTiler
-import com.mapconductor.core.polygon.polygonTileRasterLayerState
 import MapboxMapViewControllerInterface
 import com.mapbox.android.gestures.MoveGestureDetector
 import com.mapbox.geojson.Point
@@ -22,15 +16,18 @@ import com.mapbox.maps.plugin.gestures.gestures
 import com.mapbox.maps.plugin.gestures.removeOnMapClickListener
 import com.mapbox.maps.plugin.gestures.removeOnMapLongClickListener
 import com.mapbox.maps.plugin.gestures.removeOnMoveListener
+import com.mapconductor.core.circle.CIRCLE_TILE_LAYER_ID
+import com.mapconductor.core.circle.CircleTiler
 import com.mapconductor.core.circle.OnCircleEventHandler
+import com.mapconductor.core.circle.circleTileRasterLayerState
 import com.mapconductor.core.controller.BaseMapViewController
 import com.mapconductor.core.features.GeoPointInterface
 import com.mapconductor.core.features.GeoRectBounds
 import com.mapconductor.core.groundimage.OnGroundImageEventHandler
 import com.mapconductor.core.map.CameraRestriction
 import com.mapconductor.core.map.MapCameraPosition
-import com.mapconductor.core.map.MapPaddingsInterface
 import com.mapconductor.core.map.MapPaddings
+import com.mapconductor.core.map.MapPaddingsInterface
 import com.mapconductor.core.map.MapProjection
 import com.mapconductor.core.map.MapUISettings
 import com.mapconductor.core.marker.DefaultMarkerEventController
@@ -42,7 +39,10 @@ import com.mapconductor.core.marker.OnMarkerEventHandler
 import com.mapconductor.core.marker.StrategyMarkerController
 import com.mapconductor.core.marker.dispatchGeoMarkerClick
 import com.mapconductor.core.polygon.OnPolygonEventHandler
+import com.mapconductor.core.polygon.POLYGON_TILE_LAYER_ID
 import com.mapconductor.core.polygon.PolygonState
+import com.mapconductor.core.polygon.PolygonTiler
+import com.mapconductor.core.polygon.polygonTileRasterLayerState
 import com.mapconductor.core.polyline.OnPolylineEventHandler
 import com.mapconductor.core.polyline.POLYLINE_TILE_LAYER_ID
 import com.mapconductor.core.polyline.PolylineState
@@ -440,8 +440,7 @@ class MapboxMapViewController internal constructor(
      * other names, so every delta came back as a property this map "cannot
      * set by name". Mirrors `MapLibreViewController.isShowingRequestedStyle`.
      */
-    internal fun isShowingRequestedStyle(): Boolean =
-        holder.map.style != null && loadedStyleValue == requestedStyle
+    internal fun isShowingRequestedStyle(): Boolean = holder.map.style != null && loadedStyleValue == requestedStyle
 
     override fun setMapDesignType(value: MapboxDesignType) {
         val document = value.getValue()

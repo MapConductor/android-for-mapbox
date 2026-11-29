@@ -19,7 +19,8 @@ internal fun MapboxMapViewController.attachMarkerLayers(
         style.addSource(renderer.markerLayer.source)
     } catch (_: Exception) {
     }
-    MapboxOverlayStacking.add(holder.map, style, renderer.markerLayer.layer, MapboxOverlayStacking.key(OverlayKind.Marker))
+    MapboxOverlayStacking
+        .add(holder.map, style, renderer.markerLayer.layer, MapboxOverlayStacking.key(OverlayKind.Marker))
     try {
         style.addSource(renderer.dragLayer.source)
     } catch (_: Exception) {

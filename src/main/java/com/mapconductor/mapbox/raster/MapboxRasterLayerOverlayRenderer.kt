@@ -198,8 +198,12 @@ class MapboxRasterLayerOverlayRenderer(
         val ordered =
             stateById.values
                 .asSequence()
-                .filter { !isMarkerTileRaster(it) && !isPolygonTileRaster(it) && !isPolylineTileRaster(it) && !isCircleTileRaster(it) }
-                .sortedBy { it.zIndex }
+                .filter {
+                    !isMarkerTileRaster(it) &&
+                        !isPolygonTileRaster(it) &&
+                        !isPolylineTileRaster(it) &&
+                        !isCircleTileRaster(it)
+                }.sortedBy { it.zIndex }
                 .mapNotNull { state -> handleById[state.id]?.let { handle -> state to handle } }
                 .toList()
 

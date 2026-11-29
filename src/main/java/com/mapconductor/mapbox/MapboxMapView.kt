@@ -109,7 +109,9 @@ fun MapboxMapView(
         viewProvider = {
             val cameraOptions =
                 // パディングはネイティブに渡さない。接続時の moveCamera が中心のずらしで適用する。
-                state.cameraPosition.copy(paddings = MapPaddings.Zeros).toCameraOptions(context.resources.displayMetrics.density)
+                state.cameraPosition
+                    .copy(paddings = MapPaddings.Zeros)
+                    .toCameraOptions(context.resources.displayMetrics.density)
 
             val styleUri = state.mapDesignType.getValue()
 
