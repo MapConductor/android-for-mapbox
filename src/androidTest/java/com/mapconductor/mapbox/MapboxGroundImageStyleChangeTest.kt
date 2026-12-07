@@ -1,8 +1,5 @@
 package com.mapconductor.mapbox
 
-import android.graphics.Bitmap
-import android.graphics.Color
-import android.graphics.drawable.BitmapDrawable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +18,9 @@ import com.mapconductor.core.map.AttributionRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
 
 /**
  * A ground image survives the map design changing under it.
@@ -39,7 +39,9 @@ class MapboxGroundImageStyleChangeTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private class LocalStyle(override val id: String) : MapboxDesignType {
+    private class LocalStyle(
+        override val id: String,
+    ) : MapboxDesignType {
         override val attributionRules: List<AttributionRule> = emptyList()
 
         override fun getValue(): String =
@@ -61,11 +63,18 @@ class MapboxGroundImageStyleChangeTest {
     }
 
     /** The loaded style, when it is the one the given design describes. */
-    private fun styleOf(state: MapboxViewState, design: LocalStyle): Style? {
+    private fun styleOf(
+        state: MapboxViewState,
+        design: LocalStyle,
+    ): Style? {
         var style: Style? = null
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            style = state.getMapViewHolder()?.map?.style
-                ?.takeIf { it.isStyleLoaded() && it.styleLayerExists("background-${design.id}") }
+            style =
+                state
+                    .getMapViewHolder()
+                    ?.map
+                    ?.style
+                    ?.takeIf { it.isStyleLoaded() && it.styleLayerExists("background-${design.id}") }
         }
         return style
     }
@@ -82,7 +91,10 @@ class MapboxGroundImageStyleChangeTest {
 
     private var shown by mutableStateOf(true)
 
-    private fun show(state: MapboxViewState, image: GroundImageState) {
+    private fun show(
+        state: MapboxViewState,
+        image: GroundImageState,
+    ) {
         compose.setContent {
             MapboxMapView(
                 state = state,
