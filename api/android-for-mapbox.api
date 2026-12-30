@@ -5,6 +5,7 @@ public interface MapboxMapViewControllerInterface extends com.mapconductor.core.
 public final class MapboxMapViewControllerInterface$DefaultImpls {
   public static void setCameraRestriction(MapboxMapViewControllerInterface, com.mapconductor.core.map.CameraRestriction);
   public static void applyUISettings(MapboxMapViewControllerInterface, com.mapconductor.core.map.MapUISettings);
+  public static kotlin.jvm.functions.Function0<kotlin.Unit> addMapClickObserver(MapboxMapViewControllerInterface, kotlin.jvm.functions.Function1<? super com.mapconductor.core.features.GeoPoint, kotlin.Unit>);
   public static void setMarkerAnimationOverlayHost(MapboxMapViewControllerInterface, com.mapconductor.core.marker.MarkerAnimationOverlayHost);
 }
 public final class com.mapconductor.mapbox.GeoPointKt {
